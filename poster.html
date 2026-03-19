@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武威市人民医院MDT管理</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0066FF 0%, #8B5CF6 50%, #00D4FF 100%);
+            padding: 20px;
+        }
+        
+        .poster-container {
+            width: 800px;
+            height: 1100px;
+            background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 顶部装饰 */
+        .top-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(0, 102, 255, 0.3) 0%, transparent 100%);
+        }
+        
+        .top-circles {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.2);
+        }
+        
+        .top-circles-2 {
+            position: absolute;
+            top: 30px;
+            right: 80px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.2);
+        }
+        
+        /* 医院Logo区域 */
+        .logo-section {
+            text-align: center;
+            padding-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-icon svg {
+            width: 50px;
+            height: 50px;
+        }
+        
+        /* 标题 */
+        .title {
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title-sub {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+        
+        /* 二维码区域 */
+        .qr-section {
+            text-align: center;
+            padding: 0 60px;
+        }
+        
+        .qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        #qrcode {
+            width: 240px;
+            height: 240px;
+        }
+        
+        #qrcode canvas {
+            width: 240px !important;
+            height: 240px !important;
+        }
+        
+        .qr-label {
+            margin-top: 20px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+        
+        .qr-tip {
+            margin-top: 8px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* 功能介绍 */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            padding: 0 40px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 28px;
+        }
+        
+        .feature-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* 底部信息 */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(0deg, rgba(0, 102, 255, 0.3) 0%, transparent 100%);
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 8px;
+        }
+        
+        .footer-contact {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 分隔线 */
+        .divider {
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <!-- 顶部装饰 -->
+        <div class="top-decoration"></div>
+        <div class="top-circles"></div>
+        <div class="top-circles-2"></div>
+        
+        <!-- Logo区域 -->
+        <div class="logo-section">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#0066FF"/>
+                    <path d="M2 17L12 22L22 17" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="title">武威市人民医院</h1>
+            <p class="title-sub">MDT多学科诊疗管理系统</p>
+        </div>
+        
+        <!-- 二维码区域 -->
+        <div class="qr-section">
+            <div class="qr-container">
+                <div id="qrcode"></div>
+            </div>
+            <p class="qr-label">扫码进入登录</p>
+            <p class="qr-tip">微信扫描上方二维码即可访问系统</p>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <!-- 功能介绍 -->
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">📝</div>
+                <div class="feature-text">在线申请</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📅</div>
+                <div class="feature-text">智能安排</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✅</div>
+                <div class="feature-text">扫码签到</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">统计导出</div>
+            </div>
+        </div>
+        
+        <!-- 底部信息 -->
+        <div class="footer">
+            <p class="footer-text">武威市人民医院医务科</p>
+            <p class="footer-contact">软件开发：黄海涛 | 电话：18740990030</p>
+        </div>
+    </div>
+    
+    <script>
+        // 生成二维码
+        const url = 'https://3vtgb16hp0j4.space.minimaxi.com';
+        QRCode.toCanvas(document.createElement('canvas'), url, {
+            width: 240,
+            margin: 0,
+            color: {
+                dark: '#000000',
+                light: '#ffffff'
+            }
+        }, function(error, canvas) {
+            if (error) console.error(error);
+            const container = document.getElementById('qrcode');
+            container.innerHTML = '';
+            canvas.style.width = '240px';
+            canvas.style.height = '240px';
+            container.appendChild(canvas);
+        });
+    </script>
+</body>
+</html>

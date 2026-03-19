@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武威市人民医院MDT多学科会诊管理系统 - 内测邀请</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .header {
+            background: linear-gradient(135deg, #0066ff 0%, #8b5cf6 100%);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+        .logo-container {
+            position: relative;
+            z-index: 1;
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .hospital-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .system-name {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .beta-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #00d4ff, #8b5cf6);
+            border-radius: 2px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .feature-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        .feature-text {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+        .qrcode-section {
+            text-align: center;
+            padding: 30px;
+        }
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        #qrcode canvas {
+            border-radius: 15px;
+            padding: 15px;
+            background: white;
+        }
+        .scan-tip {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .url-display {
+            background: rgba(0,0,0,0.3);
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            word-break: break-all;
+            color: #00d4ff;
+            margin-top: 15px;
+        }
+        .account-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .account-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        .account-card:last-child {
+            margin-bottom: 0;
+        }
+        .account-role {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .account-detail {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+        .account-detail code {
+            background: rgba(255,255,255,0.1);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.2));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .warning-title {
+            color: #f59e0b;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .warning-text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+        .contact-section {
+            text-align: center;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+        }
+        .contact-item {
+            text-align: center;
+        }
+        .contact-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 5px;
+        }
+        .contact-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #00d4ff;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+        }
+        .footer a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+        .highlight {
+            background: linear-gradient(90deg, #00d4ff, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @media (max-width: 400px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .hospital-name {
+                font-size: 22px;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <img src="logo.jpg" alt="Logo" class="logo" onerror="this.style.display='none'">
+            <div class="hospital-name">武威市人民医院</div>
+            <div class="system-name">MDT多学科会诊管理系统</div>
+            <div class="beta-tag">🚀 内测阶段 · 欢迎体验</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="section">
+            <div class="section-title">系统功能</div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📝</div>
+                    <div class="feature-text">在线提交MDT申请</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-text">智能会诊安排</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">现场扫码签到</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">工作量统计导出</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-text">专家库管理</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✅</div>
+                    <div class="feature-text">审核流程管理</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section qrcode-section">
+            <div class="section-title" style="justify-content: center;">扫码访问系统</div>
+            <div id="qrcode"></div>
+            <div class="scan-tip">📱 使用手机浏览器扫码访问</div>
+            <div class="url-display">
+                https://a554cdcce3214b51-112-54-184-54.serveousercontent.com
+            </div>
+            <div class="warning-box">
+                <div class="warning-title">⚠️ 访问提示</div>
+                <div class="warning-text">
+                    首次访问会显示安全警告页面，请点击"继续访问"或"Proceed"按钮即可正常使用系统。
+                </div>
+            </div>
+        </div>
+        
+        <div class="section account-section">
+            <div class="section-title">测试账号</div>
+            <div class="account-card">
+                <div class="account-role">👨‍⚕️ 医生账号（拥有全部权限）</div>
+                <div class="account-detail">
+                    <span>工号：<code>000001</code></span>
+                    <span>密码：<code>123456</code></span>
+                </div>
+            </div>
+            <div class="account-card">
+                <div class="account-role">👨‍💼 管理员账号</div>
+                <div class="account-detail">
+                    <span>工号：<code>045012</code></span>
+                    <span>密码：<code>804903@Hy</code></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section contact-section">
+            <div class="section-title" style="justify-content: center;">联系我们</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-label">软件开发</div>
+                    <div class="contact-value">黄海涛</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">联系电话</div>
+                    <div class="contact-value">18740990030</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2024 武威市人民医院 · 医务科</p>
+        <p style="margin-top: 10px;">技术支持：<span class="highlight">智慧医院 · 科技赋能</span></p>
+    </div>
+    
+    <script>
+        QRCode.toCanvas('https://a554cdcce3214b51-112-54-184-54.serveousercontent.com', {
+            width: 180,
+            margin: 2,
+            color: {
+                dark: '#1a1a2e',
+                light: '#ffffff'
+            }
+        }, function(error, canvas) {
+            if (error) {
+                console.error(error);
+                return;
+            }
+            document.getElementById('qrcode').appendChild(canvas);
+        });
+    </script>
+</body>
+</html>
